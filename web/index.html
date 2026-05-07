@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Panel Automatización</title>
+</head>
+<body>
+  <h1>Automatización de Pagos</h1>
+  <button onclick="trigger()">Ejecutar Flujo</button>
+  <p id="status"></p>
+
+  <script>
+    async function trigger() {
+      const res = await fetch("http://localhost:5000/api/trigger", { method: "POST" });
+      const data = await res.json();
+      document.getElementById("status").innerText = "Estado: " + data.status;
+    }
+  </script>
+</body>
+</html>
